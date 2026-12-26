@@ -42,9 +42,10 @@
  </section>
  <div class="foot">NIU MA TOWER · PRIVATE BY DEFAULT · BUILT FOR TEAMWORK</div>
 </main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://gwvumzgcdnfeaygbuasv.supabase.co';
 const SUPABASE_KEY='sb_publishable_dF_5upV-oKSEGqBc7oPyOw_w9-_Ps6B';
