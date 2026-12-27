@@ -112,7 +112,7 @@ const clockTimer=setInterval(updateClock,1000);updateClock();syncTasks();setInte
 const clock=new THREE.Clock();
 function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);const aspect=w/h;const span=6.2;camera.left=-span*aspect/1.42;camera.right=span*aspect/1.42;camera.top=span;camera.bottom=-span;camera.updateProjectionMatrix()}
 window.addEventListener('resize',resize);resize();
-function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.04);controls.update();if(walk){const dx=target.x-muse.position.x,dz=target.z-muse.position.z,dist=Math.hypot(dx,dz);if(dist>.08){muse.position.x+=dx/dist*dt*1.7;muse.position.z+=dz/dist*dt*1.7;muse.rotation.y=Math.atan2(dx,dz)}else walk=false}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;controls.update();if(walk){const dx=target.x-muse.position.x,dz=target.z-muse.position.z,dist=Math.hypot(dx,dz);if(dist>.08){muse.position.x+=dx/dist*dt*1.7;muse.position.z+=dz/dist*dt*1.7;muse.rotation.y=Math.atan2(dx,dz)}else walk=false}
 const working=mode==='work';muse.position.y=working?Math.abs(Math.sin(t*9))*.025:Math.sin(t*2.1)*.025;muse.rotation.z=working?Math.sin(t*8)*.025:Math.sin(t*1.2)*.035;
 if(mode==='think')muse.rotation.x=Math.sin(t*1.4)*.08;else muse.rotation.x=0;
 if(mode==='celebrate'&&Date.now()>celebrateUntil)setMode('idle');
