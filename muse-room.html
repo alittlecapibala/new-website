@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171b22"><title>Muse 的小公寓 · 牛马大厦</title>
+<style>
+:root{color-scheme:dark;--bg:#11151b;--panel:#1b222b;--line:#35414b;--muted:#9ba8b3;--gold:#e7c78e;--mint:#9bd8c1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34404a,#11151b 65%);color:#f3f0e9;font-family:Inter,"Noto Sans SC",system-ui,sans-serif;min-height:100vh}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #ffffff16;background:#111820b8;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#f0d7a7,#a98658);display:grid;place-items:center;color:#28231d;font-size:21px}.brand b{letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:3px}
+a,button{color:inherit;font:inherit}.back,.control{border:1px solid var(--line);background:#202a34;border-radius:10px;padding:9px 13px;text-decoration:none;font-size:12px;cursor:pointer}.back:hover,.control:hover{border-color:var(--gold)}
+main{max-width:1500px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.stage{position:relative;min-height:650px;height:calc(100vh - 112px);max-height:900px;border:1px solid #56606a;border-radius:20px;overflow:hidden;background:#d8c8b2;box-shadow:0 28px 80px #0007}
+#scene{position:absolute;inset:0}#scene canvas{width:100%;height:100%;display:block}
+.overlay{position:absolute;z-index:2;pointer-events:none}.roomtitle{left:22px;top:18px;text-shadow:0 2px 10px #0007}.roomtitle small{color:#f4dfb9;font-size:10px;letter-spacing:2px}.roomtitle h1{font-size:25px;margin:5px 0}.roomtitle p{font-size:11px;margin:0;color:#f5eee2}
+.hint{bottom:16px;left:18px;color:#fff;background:#17202a9c;padding:8px 11px;border-radius:9px;font-size:10px;backdrop-filter:blur(8px)}
+.stagecontrols{right:14px;top:14px;display:flex;gap:7px;pointer-events:auto}.stagecontrols button{background:#17202acc;border:1px solid #ffffff35;border-radius:9px;padding:8px 10px;font-size:11px}
+.sidebar{display:flex;flex-direction:column;gap:12px}.card{background:linear-gradient(145deg,#202a34,#171e26);border:1px solid var(--line);border-radius:15px;padding:16px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:1.7px}.statusrow{display:flex;align-items:center;gap:12px;margin:12px 0}.duck{font-size:30px;width:48px;height:48px;border-radius:14px;background:#3b3a2d;display:grid;place-items:center}.statusrow b{display:block;font-size:14px}.statusrow small{color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px;box-shadow:0 0 10px var(--mint)}
+#state{font-size:12px;color:#e7d5b2}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:#111820;border-radius:10px;padding:10px}.metric small{display:block;color:var(--muted);font-size:10px}.metric b{display:block;margin-top:5px;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.actions button{flex:1;min-width:75px}.control.active{border-color:var(--gold);color:var(--gold)}.task{font-size:12px;line-height:1.65;color:#d8e0e5;margin-top:10px;max-height:145px;overflow:auto}.task small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.note{font-size:10px;line-height:1.6;color:var(--muted);margin-top:10px}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}.stage{height:58vh;min-height:420px}.sidebar{display:grid;grid-template-columns:1fr 1fr}.sidebar .card:first-child{grid-column:1/-1}}
+@media(max-width:520px){header{padding:0 12px;height:58px}.brand small{font-size:9px}.back{padding:8px}.stage{height:53vh;min-height:380px}.sidebar{grid-template-columns:1fr}.sidebar .card:first-child{grid-column:auto}.roomtitle h1{font-size:21px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","@supabase/supabase-js":"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"}}</script>
+</head>
+<body>
+<header><div class="brand"><div class="mark">⌂</div><div><b>牛马大厦 · Muse 私人空间</b><small>MUSE'S LITTLE APARTMENT</small></div></div><a class="back" href="./">← 返回大厦</a></header>
+<main>
+<section class="stage"><div id="scene"></div><div class="overlay roomtitle"><small>PERSONAL SPACE / 001</small><h1>Muse 的小公寓</h1><p>工作认真，生活也要有一点自己的节奏。</p></div><div class="overlay stagecontrols"><button id="reset">重置视角</button><button id="lights">开 / 关灯</button><button id="curtain">窗帘</button></div><div class="overlay hint">拖动旋转 · 双指/滚轮缩放 · 点击家具和 Muse 试试</div></section>
+<aside class="sidebar">
+<section class="card"><div class="eyebrow">MUSE · LIVE STATUS</div><div class="statusrow"><div class="duck">🐥</div><div><b>Muse 队长</b><small><span class="dot"></span><span id="status">正在醒来</span></small></div></div><div id="state">正在连接大厦任务系统…</div><div class="actions"><button class="control active" data-mode="auto">自动状态</button><button class="control" data-mode="work">工作</button><button class="control" data-mode="think">思考</button><button class="control" data-mode="rest">休息</button></div></section>
+<section class="card"><div class="eyebrow">ROOM ENVIRONMENT</div><div class="meta" style="margin-top:12px"><div class="metric"><small>本地时间</small><b id="clock">--:--</b></div><div class="metric"><small>天气</small><b id="weather">晴 · 模拟</b></div><div class="metric"><small>日期</small><b id="date">----</b></div><div class="metric"><small>灯光</small><b id="lightstate">自动</b></div></div><div class="actions"><button class="control" data-weather="sun">晴天</button><button class="control" data-weather="rain">下雨</button><button class="control" data-weather="snow">下雪</button></div><div class="note">天气目前为本地演示模式；未调用外部天气服务。</div></section>
+<section class="card"><div class="eyebrow">TASK CONNECTION</div><div class="task" id="task"><small>SUPABASE · PRIVATE TASK FEED</small>等待读取 Muse 的真实任务。</div><div class="note" id="connection">尚未验证登录状态。</div><button class="control" id="refresh" style="width:100%;margin-top:10px">刷新任务状态</button></section>
+<section class="card"><div class="eyebrow">LITTLE LIFE</div><div class="task" id="life">点击电脑开始工作，点击沙发让 Muse 休息，点击唱片机听音乐。</div><div class="note">房间和角色动画为本地实时运行；任务状态只有成功读取到当前账号数据时才会标记为真实状态。</div></section>
+</aside>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {createClient} from '@supabase/supabase-js';
+
+const SUPABASE_URL='https://gwvumzgcdnfeaygbuasv.supabase.co';
+const SUPABASE_KEY='sb_publishable_dF_5upV-oKSEGqBc7oPyOw_w9-_Ps6B';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const host=document.getElementById('scene');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xc9d2d1);scene.fog=new THREE.Fog(0xc9d2d1,18,38);
+const camera=new THREE.OrthographicCamera(-8.8,8.8,6.2,-6.2,.1,100);camera.position.set(12,12,15);camera.lookAt(0,2,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.target.set(0,2,0);controls.minZoom=.65;controls.maxZoom=1.65;controls.update();
+scene.add(new THREE.HemisphereLight(0xfff1d9,0x66717b,2));
+const sun=new THREE.DirectionalLight(0xffe2b5,3.2);sun.position.set(-5,12,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const fill=new THREE.PointLight(0xffc879,1.1,18);fill.position.set(0,4,0);scene.add(fill);
+const mat=(color,roughness=.8,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const wood=mat(0xb98555),woodLight=mat(0xd7b58a),cream=mat(0xe8ddc9),wall=mat(0xe7dfd1),dark=mat(0x34383b),black=mat(0x20272c),green=mat(0x54745c),fabric=mat(0x87918b),gold=mat(0xc6a36b,.45,.45);
+function box(parent,name,x,y,z,sx,sy,sz,material,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);m.name=name;m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m}
+function cyl(parent,name,x,y,z,r1,r2,h,material,segments=20){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);m.name=name;m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+const floor=box(scene,'floor',0,-.12,0,10,.24,8,woodLight,false);
+box(scene,'back wall',0,2.6,-4,10,5.2,.18,wall,false);box(scene,'left wall',-5,2.6,0,.18,5.2,8,wall,false);
+box(scene,'baseboard',0,.12,-3.88,10,.22,.12,wood,false);box(scene,'baseboard',-4.88,.12,0,.12,.22,8,wood,false);
+// window and frame
+box(scene,'window glass',-2.4,3.05,-3.86,3.3,2.45,.06,mat(0x9ec8d0,.22,.1),false);
+for(const x of [-4.1,-.7])box(scene,'window frame',x,3.05,-3.77,.1,2.65,.12,cream,false);
+for(const y of [1.78,4.32])box(scene,'window frame',-2.4,y,-3.77,3.5,.1,.12,cream,false);
+box(scene,'window mullion',-2.4,3.05,-3.72,.07,2.45,.1,cream,false);
+const curtainL=box(scene,'curtain',-4.35,3.05,-3.55,.48,2.65,.16,mat(0x9d8877),false);const curtainR=box(scene,'curtain',-.45,3.05,-3.55,.48,2.65,.16,mat(0x9d8877),false);
+// desk / workstation
+box(scene,'desk top',2.7,1.65,-2.45,3.3,.16,1.35,wood);for(const x of [1.25,4.15])for(const z of [-2.95,-1.95])box(scene,'desk leg',x,.82,z,.12,1.55,.12,dark);
+box(scene,'monitor',2.65,2.42,-2.85,1.55,1.02,.12,black);box(scene,'screen',2.65,2.43,-2.77,1.38,.84,.025,mat(0x4b777b,.35));box(scene,'monitor stand',2.65,1.88,-2.82,.12,.42,.12,dark);
+box(scene,'keyboard',2.6,1.78,-1.95,.95,.07,.32,black);cyl(scene,'coffee cup',4,1.87,-2.0,.13,.13,.22,cream);cyl(scene,'lamp base',1.55,1.78,-2.55,.22,.05,.08,gold);box(scene,'lamp stem',1.55,2.1,-2.55,.06,.62,.06,gold);cyl(scene,'lamp shade',1.55,2.45,-2.55,.22,.32,.3,cream);
+// chair
+cyl(scene,'chair base',2.7,.32,-.65,.48,.48,.12,dark);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;box(scene,'chair foot',2.7+Math.cos(a)*.43,.18,-.65+Math.sin(a)*.43,.55,.08,.08,dark).rotation.y=a}
+box(scene,'chair seat',2.7,.75,-.65,1.05,.2,.95,fabric);box(scene,'chair back',2.7,1.35,-1.05,1.05,1.1,.18,fabric);
+// rug + sofa + table
+box(scene,'rug',-.9,.02,.55,4.1,.035,2.8,mat(0xc8b69d),false);
+box(scene,'sofa base',-1.15,.55,1.05,2.8,.72,1.2,fabric);box(scene,'sofa back',-1.15,1.12,.55,2.8,1.1,.28,fabric);for(const x of [-2.45,.15])box(scene,'sofa arm',x,.9,1.05,.28,.85,1.2,cream);
+for(const x of [-1.85,-.45])box(scene,'cushion',x,1.0,.92,1.05,.18,.8,mat(0xb4aa97));
+box(scene,'coffee table',-1.1,.62,2.45,2.2,.12,.95,wood);for(const x of [-2,.0])for(const z of [2.1,2.8])box(scene,'table leg',x,.3,z,.08,.6,.08,dark);
+cyl(scene,'vinyl player',-1.75,.82,2.4,.34,.12,.34,black,32);cyl(scene,'vinyl record',-1.75,.91,2.4,.25,.025,.25,dark,32);cyl(scene,'record label',-1.75,.93,2.4,.07,.02,.07,gold,24);
+// bed
+box(scene,'bed frame',2.85,.45,1.5,2.7,.55,2.3,wood);box(scene,'mattress',2.85,.78,1.5,2.55,.25,2.18,cream);box(scene,'duvet',2.85,.94,1.85,2.48,.18,1.45,mat(0xb6c3bb));for(const x of [2.15,3.5])box(scene,'pillow',x,1.02,.72,.95,.22,.58,mat(0xf4eee3));box(scene,'headboard',2.85,1.35,.34,2.8,1.3,.16,wood);
+// bookcase + books + plants
+box(scene,'bookshelf',-4.25,1.55,1.05,.9,3.1,.48,wood);for(const y of [.55,1.55,2.55])box(scene,'shelf',-4.25,y,1.05,.94,.09,.55,woodLight);
+for(let i=0;i<8;i++){const b=box(scene,'book',-4.58+(i%4)*.2,.95+Math.floor(i/4)*1.0,1.02,.13,.62,.3,mat([0x7c8e83,0xb98b68,0x71818d,0xd0b47e][i%4]));}
+cyl(scene,'plant pot',-3.7,.34,2.5,.22,.25,.48,wood,16);for(let i=0;i<5;i++){const leaf=cyl(scene,'plant leaf',-3.7+Math.cos(i*1.25)*.22,.85,2.5+Math.sin(i*1.25)*.22,.09,.02,.7,green,8);leaf.rotation.z=Math.cos(i*1.25)*.55;leaf.rotation.x=Math.sin(i*1.25)*.35;}
+// character: little yellow duck
+const muse=new THREE.Group();muse.name='Muse';scene.add(muse);
+const yellow=mat(0xf2c84b),orange=mat(0xe68b43),eye=mat(0x20252b),white=mat(0xffffff);
+const body=cyl(muse,'Muse body',0,.62,0,.42,.48,.82,yellow,24);body.rotation.z=Math.PI/2;
+const head=new THREE.Mesh(new THREE.SphereGeometry(.48,24,18),yellow);head.name='Muse head';head.position.set(0,1.28,0);head.castShadow=true;muse.add(head);
+const beak= new THREE.Mesh(new THREE.ConeGeometry(.18,.35,4),orange);beak.name='Muse beak';beak.rotation.z=-Math.PI/2;beak.position.set(.0,1.22,.48);muse.add(beak);
+for(const x of [-.18,.18]){const e=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),eye);e.position.set(x,1.36,.405);muse.add(e);const shine=new THREE.Mesh(new THREE.SphereGeometry(.018,8,8),white);shine.position.set(x-.012,1.38,.45);muse.add(shine)}
+for(const x of [-.27,.27]){const wing=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),yellow);wing.position.set(x,.68,0);wing.scale.set(.65,1.1,.55);muse.add(wing)}
+for(const x of [-.18,.18]){const leg=cyl(muse,'Muse leg',x,.2,.02,.045,.045,.35,orange,10);const foot=box(muse,'Muse foot',x,.05,.16,.22,.07,.28,orange);}
+// tiny desk details and floor marks
+muse.position.set(2.7,0,-.55);
+const clickables=scene.children.filter(o=>['desk top','monitor','sofa base','vinyl player','bed frame','lamp base','window glass'].includes(o.name));
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(scene.children,true);if(!hits.length)return;let o=hits[0].object;while(o.parent&&o.parent!==scene)o=o.parent;if(o===muse){manualMode='rest';setMode('hello')}else if(o.name==='monitor'||o.name==='desk top'){manualMode='work';setMode('work')}else if(o.name==='sofa base'||o.name==='vinyl player'){manualMode='rest';setMode('rest')}else if(o.name==='bed frame'){manualMode='rest';setMode('sleep')}else if(o.name==='lamp base'){toggleLights()}else if(o.name==='window glass'){toggleCurtains()}});
+let mode='idle',manualMode='auto',target=new THREE.Vector3(2.7,0,-.55),walk=false,lightsOn=true,curtainsOpen=true,weather='sun',celebrateUntil=0;
+function setMode(next){mode=next;const labels={idle:'在房间里放松',work:'正在认真工作',think:'正在思考',rest:'在沙发上休息',sleep:'进入夜间休息',hello:'嗨！你来啦',celebrate:'任务完成，开心庆祝'};document.getElementById('status').textContent=labels[next]||next;document.getElementById('state').textContent=labels[next]||next;document.getElementById('life').textContent=next==='work'?'Muse 正在办公桌前处理任务。':next==='think'?'Muse 暂停下来思考。':next==='sleep'?'晚安，Muse 已经休息。':'Muse 正在享受自己的小公寓。';const spots={work:[2.7,0,-.55],think:[.0,0,.8],rest:[-1.1,0,1.2],sleep:[2.85,0,1.55],idle:[-1.1,0,1.2],hello:[0,0,2.6],celebrate:[0,0,2.6]};target.set(...(spots[next]||spots.idle));walk=true}
+function toggleLights(){lightsOn=!lightsOn;fill.intensity=lightsOn?1.1:.12;sun.intensity=lightsOn?3.2:.8;document.getElementById('lightstate').textContent=lightsOn?'开启':'关闭'}
+function toggleCurtains(){curtainsOpen=!curtainsOpen;curtainL.position.x=curtainsOpen?-4.35:-2.9;curtainR.position.x=curtainsOpen?-.45:-1.9}
+document.getElementById('lights').onclick=toggleLights;document.getElementById('curtain').onclick=toggleCurtains;document.getElementById('reset').onclick=()=>{camera.position.set(12,12,15);camera.zoom=1;camera.updateProjectionMatrix();controls.target.set(0,2,0);controls.update()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{manualMode=b.dataset.mode;if(manualMode==='auto'){syncTasks()}else setMode(manualMode==='work'?'work':manualMode==='think'?'think':'rest');document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b))});
+document.querySelectorAll('[data-weather]').forEach(b=>b.onclick=()=>{weather=b.dataset.weather;document.getElementById('weather').textContent=({sun:'晴 · 模拟',rain:'雨 · 模拟',snow:'雪 · 模拟'})[weather];scene.background=new THREE.Color(weather==='rain'?0x87949d:weather==='snow'?0xcbd2d5:0xc9d2d1);scene.fog.color.copy(scene.background)});
+function updateClock(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString('zh-CN',{month:'2-digit',day:'2-digit',weekday:'short'});const h=d.getHours();const night=h<6||h>=19;sun.intensity=lightsOn?(night?1.0:3.2):.4;fill.intensity=lightsOn?(night?1.7:1.1):.1;if(manualMode==='auto'&&mode!=='work'&&mode!=='think'&&mode!=='celebrate')setMode(night?'sleep':'idle')}
+let currentUser=null,lastTask=null;
+async function syncTasks(){if(manualMode!=='auto')return;try{const {data:{session},error:authError}=await supabase.auth.getSession();if(authError)throw authError;if(!session?.user){document.getElementById('connection').textContent='未检测到登录会话；请先从牛马大厦登录，再返回此房间。';document.getElementById('task').innerHTML='<small>SUPABASE · NOT CONNECTED</small>当前为本地演示模式。';setMode('idle');return}currentUser=session.user;const {data,error}=await supabase.from('agent_hq_tasks').select('id,title,prompt,status,assigned_agents,created_at,result').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(30);if(error)throw error;const tasks=data||[];const museTasks=tasks.filter(t=>Array.isArray(t.assigned_agents)&&t.assigned_agents.some(a=>String(a).toLowerCase().includes('muse')));const relevant=museTasks.length?museTasks:tasks;const active=relevant.find(t=>t.status==='running')||relevant.find(t=>t.status==='queued')||relevant.find(t=>t.status==='completed');lastTask=active||null;document.getElementById('connection').textContent='已连接 Supabase · 每 15 秒同步 · 当前账号任务';if(active){document.getElementById('task').innerHTML='<small>真实任务 · '+(museTasks.length?'已匹配 Muse':'未发现 Muse 指派，显示最近账号任务')+'</small><b>'+escapeHtml(active.title)+'</b><br>'+escapeHtml(active.prompt||'')+'<br><span style="color:#b5d9c8">状态：'+escapeHtml(active.status)+'</span>';if(active.status==='running')setMode('work');else if(active.status==='queued')setMode('think');else if(active.status==='completed'&&Date.now()-new Date(active.created_at).getTime()<60000){setMode('celebrate');celebrateUntil=Date.now()+6000}else setMode('idle')}else{document.getElementById('task').innerHTML='<small>真实任务</small>当前账号还没有任务。';setMode('idle')}}catch(e){document.getElementById('connection').textContent='任务同步失败：'+String(e.message||e);document.getElementById('task').innerHTML='<small>本地演示模式</small>无法读取真实任务状态；角色动画仍可交互。';setMode('idle')}}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('refresh').onclick=syncTasks;
+const clockTimer=setInterval(updateClock,1000);updateClock();syncTasks();setInterval(syncTasks,15000);
+const clock=new THREE.Clock();
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);const aspect=w/h;const span=6.2;camera.left=-span*aspect/1.42;camera.right=span*aspect/1.42;camera.top=span;camera.bottom=-span;camera.updateProjectionMatrix()}
+window.addEventListener('resize',resize);resize();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.04);controls.update();if(walk){const dx=target.x-muse.position.x,dz=target.z-muse.position.z,dist=Math.hypot(dx,dz);if(dist>.08){muse.position.x+=dx/dist*dt*1.7;muse.position.z+=dz/dist*dt*1.7;muse.rotation.y=Math.atan2(dx,dz)}else walk=false}
+const working=mode==='work';muse.position.y=working?Math.abs(Math.sin(t*9))*.025:Math.sin(t*2.1)*.025;muse.rotation.z=working?Math.sin(t*8)*.025:Math.sin(t*1.2)*.035;
+if(mode==='think')muse.rotation.x=Math.sin(t*1.4)*.08;else muse.rotation.x=0;
+if(mode==='celebrate'&&Date.now()>celebrateUntil)setMode('idle');
+renderer.render(scene,camera)}
+animate();
+</script></body></html>
